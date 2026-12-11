@@ -15,10 +15,12 @@ This repo is two things:
    thin client: every command maps to one or a few API calls, and the API
    decides pricing, limits and results. Built with [oclif](https://oclif.io) on
    Node 20+, TypeScript, ESM.
-2. **The Pipecorn Agent Plugin** ([agent-plugins.org](https://agent-plugins.org/specification)):
-   `plugin.json`, `mcp.json` and `skills/pipecorn/SKILL.md` at the root. It
-   gives an agent the Pipecorn MCP server and the rules for using it. None of
-   these files ship in the npm package (`files` in `package.json`).
+2. **The `pipecorn-cli` Agent Plugin** ([agent-plugins.org](https://agent-plugins.org/specification)):
+   `plugin.json` and `skills/pipecorn/SKILL.md` at the root. It gives an agent
+   the rules for driving Pipecorn from the CLI or the REST API. None of these
+   files ship in the npm package (`files` in `package.json`). The Pipecorn MCP
+   server and its guided skills are a separate plugin, in
+   [`Pipecorn/pipecorn-skills`](https://github.com/Pipecorn/pipecorn-skills).
 
 If you are an agent that wants to *use* Pipecorn rather than change this code,
 read [`skills/pipecorn/SKILL.md`](skills/pipecorn/SKILL.md), then
@@ -65,15 +67,18 @@ Every command and flag is listed in the README's Commands section; `pipecorn
   `pipecorn-api-doc` that `src/api/endpoints.ts` does not call yet.
 - `homebrew/` and `scripts/render-homebrew-cask.sh` — the Homebrew cask,
   rendered on release.
-- `plugin.json`, `mcp.json`, `skills/` — the Agent Plugin (see below).
+- `plugin.json`, `skills/` — the Agent Plugin (see below).
 - `.claude/settings.json`, `.cursor/rules/`, `.windsurf/rules/`,
   `.github/copilot-instructions.md` — per-tool configs. The rule files repeat
   only the rules above that must never break and point back here; change them
   with this file. `.gemini/settings.json` and `.aider.conf.yml` load this file
   directly. Codex, Kiro, Cline, Junie, Amp, Jules and Zed read it on their own.
-- `.claude-plugin/` — the same plugin packaged for Claude Code, with a
-  marketplace so `/plugin install pipecorn --marketplace Pipecorn/cli-pipecorn`
-  works. Keep its `version` and `description` in step with `plugin.json`.
+- `.claude-plugin/` — the same plugin packaged for Claude Code, and the
+  `pipecorn` marketplace. The marketplace lists `pipecorn-cli` (this repo) and
+  `pipecorn`, sourced from `Pipecorn/pipecorn-skills`, so
+  `/plugin install pipecorn --marketplace Pipecorn/cli-pipecorn` keeps
+  installing the MCP plugin. Keep `.claude-plugin/plugin.json`'s `version` and
+  `description` in step with `plugin.json`.
 
 ## Working on the code
 
@@ -125,13 +130,14 @@ yourself.
 
 ## The Agent Plugin
 
-- `plugin.json` must validate against `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`,
-  and `mcp.json` against `.../mcp.schema.json`.
-- `mcp.json` points at the hosted server, `https://mcp.pipecorn.com/mcp`. It
-  must never carry an API key: clients sign in with OAuth or add their own
-  `X-API-Key` header.
+- `plugin.json` must validate against `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`.
+- It carries the CLI skill only. The Pipecorn MCP server (`https://mcp.pipecorn.com/mcp`,
+  listed in the official MCP registry as
+  [`com.pipecorn/mcp`](https://registry.modelcontextprotocol.io/v0/servers/com.pipecorn%2Fmcp/versions/latest))
+  and the MCP workflow skills ship in
+  [`Pipecorn/pipecorn-skills`](https://github.com/Pipecorn/pipecorn-skills). Don't add an
+  MCP server here: two plugins declaring `pipecorn` collide.
+- No manifest ever carries an API key.
 - `skills/pipecorn/SKILL.md` is the same skill pipecorn.com serves at
   `/.well-known/agent-skills/pipecorn/SKILL.md` (source: `lib/agent/docs.ts`
   in the website repo). Change both together.
-- The MCP server is listed in the official MCP registry as
-  [`com.pipecorn/mcp`](https://registry.modelcontextprotocol.io/v0/servers/com.pipecorn%2Fmcp/versions/latest).

@@ -83,12 +83,18 @@ stderr; the exit code identifies the failure class:
 
 ## AI agents
 
-This repo is also the **Pipecorn Agent Plugin** ([agent-plugins.org](https://agent-plugins.org/specification)): [`plugin.json`](plugin.json) bundles the hosted Pipecorn MCP server ([`mcp.json`](mcp.json), `https://mcp.pipecorn.com/mcp`, listed in the official MCP registry as [`com.pipecorn/mcp`](https://registry.modelcontextprotocol.io/v0/servers/com.pipecorn%2Fmcp/versions/latest)) and the Pipecorn agent skill ([`skills/pipecorn/SKILL.md`](skills/pipecorn/SKILL.md)). Coding agents working on the CLI read [`AGENTS.md`](AGENTS.md).
+This repo is also the **`pipecorn-cli` Agent Plugin** ([agent-plugins.org](https://agent-plugins.org/specification)): [`plugin.json`](plugin.json) bundles the Pipecorn agent skill ([`skills/pipecorn/SKILL.md`](skills/pipecorn/SKILL.md)), which teaches an agent to drive Pipecorn from this CLI or the REST API. Coding agents working on the CLI read [`AGENTS.md`](AGENTS.md).
 
-In Claude Code, install the plugin from this repo's marketplace (Claude Code 2.1.275 or later):
+For the hosted Pipecorn MCP server (`https://mcp.pipecorn.com/mcp`, listed in the official MCP registry as [`com.pipecorn/mcp`](https://registry.modelcontextprotocol.io/v0/servers/com.pipecorn%2Fmcp/versions/latest)) and its 27 guided skills, install [`Pipecorn/pipecorn-skills`](https://github.com/Pipecorn/pipecorn-skills).
+
+In Claude Code (2.1.275 or later), both plugins install from this repo's marketplace:
 
 ```
 /plugin install pipecorn --marketplace Pipecorn/cli-pipecorn
+```
+
+```
+/plugin install pipecorn-cli --marketplace Pipecorn/cli-pipecorn
 ```
 
 ## Configuration
