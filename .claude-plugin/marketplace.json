@@ -1,6 +1,6 @@
 {
   "name": "pipecorn",
-  "description": "Pipecorn's official Claude Code plugin: the Pipecorn MCP server and agent skill.",
+  "description": "Pipecorn's official Claude Code plugins: the Pipecorn MCP server with its guided skills, and the Pipecorn CLI skill.",
   "owner": {
     "name": "Pipecorn",
     "url": "https://pipecorn.com"
@@ -8,8 +8,16 @@
   "plugins": [
     {
       "name": "pipecorn",
+      "source": {
+        "source": "github",
+        "repo": "Pipecorn/pipecorn-skills"
+      },
+      "description": "The Pipecorn MCP server and 34 guided skills: prospecting, enrichment, buying signals, warm intros, qualification, outreach and pushes to your connected tools."
+    },
+    {
+      "name": "pipecorn-cli",
       "source": "./",
-      "description": "The Pipecorn MCP server and agent skill: find companies and people, enrich work emails and mobiles, read buying signals."
+      "description": "The Pipecorn agent skill for the CLI and REST API: surfaces, credit rules and error codes."
     }
   ]
 }
