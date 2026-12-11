@@ -12,7 +12,7 @@
         "source": "github",
         "repo": "Pipecorn/pipecorn-skills"
       },
-      "description": "The Pipecorn MCP server and 27 guided skills: prospecting, enrichment, buying signals, warm intros, qualification, outreach and pushes to your connected tools."
+      "description": "The Pipecorn MCP server and 34 guided skills: prospecting, enrichment, buying signals, warm intros, qualification, outreach and pushes to your connected tools."
     },
     {
       "name": "pipecorn-cli",

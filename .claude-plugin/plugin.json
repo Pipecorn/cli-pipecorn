@@ -1,7 +1,7 @@
 {
   "name": "pipecorn-cli",
   "version": "0.2.0",
-  "description": "The Pipecorn agent skill for driving Pipecorn from the CLI or the REST API: surfaces, credit rules and error codes. For the Pipecorn MCP server and 27 guided workflows, install the pipecorn plugin.",
+  "description": "The Pipecorn agent skill for driving Pipecorn from the CLI or the REST API: surfaces, credit rules and error codes. For the Pipecorn MCP server and 34 guided workflows, install the pipecorn plugin.",
   "author": { "name": "Pipecorn", "url": "https://pipecorn.com" },
   "homepage": "https://docs.pipecorn.com/cli/overview",
   "repository": "https://github.com/Pipecorn/cli-pipecorn",
