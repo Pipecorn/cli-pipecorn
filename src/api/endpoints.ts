@@ -11,6 +11,10 @@ export interface Credits {
   [key: string]: unknown;
 }
 
+export interface WorkspaceContext {
+  [key: string]: unknown;
+}
+
 export interface SearchSummary {
   id: string;
   name?: string;
@@ -64,6 +68,7 @@ export interface Persona {
 export const Account = {
   me: (c: PipecornClient) => c.get<AccountInfo>("/account"),
   credits: (c: PipecornClient) => c.get<Credits>("/credits"),
+  context: (c: PipecornClient) => c.get<WorkspaceContext>("/workspace_context"),
 };
 
 export const Accounts = {
